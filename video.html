@@ -1,10 +1,13 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Affiche L'EXPÉDITION</title>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0,
+        maximum-scale=1.0, user-scalable=no">
+
+  <title>Diffusion LED - L'EXPÉDITION</title>
 
   <style>
     * {
@@ -16,28 +19,71 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: #000;
       overflow: hidden;
+      background: #000;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .affiche {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
     }
 
     iframe {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       border: none;
+      display: block;
       background: #000;
     }
+
   </style>
 </head>
 
 <body>
 
-  <iframe
-    src="L'EXPEDITION%20-%20Affiche.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
-    title="Affiche L'EXPÉDITION"
-  ></iframe>
+  <div class="affiche">
+
+    <iframe
+      id="pdf"
+      src="L'EXPEDITION%20-%20Affiche.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
+      title="L'EXPÉDITION - Affiche concert"
+      allow="fullscreen">
+    </iframe>
+
+  </div>
+
+  <script>
+    // Maintien de l'affichage à la taille de l'écran
+    function adapterEcran() {
+      const pdf = document.getElementById("pdf");
+
+      pdf.style.width = window.innerWidth + "px";
+      pdf.style.height = window.innerHeight + "px";
+    }
+
+    window.addEventListener("resize", adapterEcran);
+    window.addEventListener("orientationchange", adapterEcran);
+
+    adapterEcran();
+
+    // Double-clic pour passer en plein écran
+    document.addEventListener("dblclick", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      }
+    });
+  </script>
 
 </body>
 </html>
